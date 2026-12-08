@@ -1,4 +1,9 @@
 
+/* =========================================
+   DRIVESMART DRIVING ACADEMY
+   COMPLETE STYLESHEET
+========================================= */
+
 /* GENERAL SETTINGS */
 * {
     margin: 0;
@@ -22,6 +27,7 @@ body {
     background: var(--white);
     color: var(--navy);
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 .container {
@@ -49,12 +55,23 @@ span {
     color: var(--yellow);
 }
 
-/* NAVIGATION */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
 .header {
     background: var(--dark);
     position: sticky;
     top: 0;
     z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
 .navbar {
@@ -62,6 +79,7 @@ span {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 .logo {
@@ -69,12 +87,14 @@ span {
     font-size: 25px;
     font-weight: 900;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .nav-links {
     display: flex;
     list-style: none;
     gap: 25px;
+    align-items: center;
 }
 
 .nav-links a {
@@ -94,6 +114,7 @@ span {
     border-radius: 5px;
     font-weight: bold;
     transition: 0.3s;
+    cursor: pointer;
 }
 
 .nav-button,
@@ -117,10 +138,12 @@ span {
     cursor: pointer;
 }
 
-/* HERO SECTION */
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .hero {
-    background:
-        linear-gradient(110deg, #0a1425 45%, #152947 100%);
+    background: linear-gradient(110deg, #0a1425 45%, #152947 100%);
     color: white;
     padding: 90px 0;
 }
@@ -175,6 +198,8 @@ span {
 .hero-image img {
     height: 440px;
     border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .hero-label {
@@ -214,7 +239,10 @@ span {
     font-size: 12px;
 }
 
-/* ABOUT */
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
 .about {
     background: var(--light);
 }
@@ -223,6 +251,7 @@ span {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 60px;
+    align-items: center;
 }
 
 .about h2,
@@ -242,7 +271,14 @@ span {
     font-weight: bold;
 }
 
-/* SECTION HEADINGS */
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
 .section-heading {
     text-align: center;
     margin-bottom: 45px;
@@ -258,10 +294,13 @@ span {
     margin-top: 10px;
 }
 
-/* COURSES */
+/* =========================================
+   COURSES SECTION
+========================================= */
+
 .course-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -334,48 +373,81 @@ span {
     margin-top: 25px;
 }
 
-/* INSTRUCTORS */
+/* =========================================
+   INSTRUCTORS SECTION
+========================================= */
+
 .instructors {
     background: var(--light);
 }
 
 .instructor-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
+    align-items: stretch;
 }
 
 .instructor-card {
     background: white;
-    border-radius: 10px;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(16, 28, 50, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 0;
+}
+
+.instructor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(16, 28, 50, 0.15);
 }
 
 .instructor-card img {
-    height: 280px;
+    width: 100%;
+    height: 330px;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* FIRST MALE INSTRUCTOR */
+.instructor-card:nth-child(1) img {
+    object-position: center 8%;
+}
+
+/* SECOND MALE INSTRUCTOR */
+.instructor-card:nth-child(2) img {
+    object-position: center 8%;
 }
 
 .instructor-info {
-    padding: 22px;
+    padding: 25px;
+    text-align: center;
 }
 
 .instructor-info h3 {
     font-size: 20px;
+    margin-bottom: 5px;
+    color: var(--navy);
 }
 
 .instructor-role {
     color: #ad7b00;
     font-weight: bold;
-    margin: 5px 0 10px;
+    margin: 5px 0 12px;
 }
 
 .instructor-info p:last-child {
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.7;
 }
 
-/* REQUIREMENTS */
+/* =========================================
+   REQUIREMENTS SECTION
+========================================= */
+
 .requirements-grid {
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
@@ -401,6 +473,10 @@ span {
     border-bottom: 1px solid var(--border);
 }
 
+.requirement-item:last-child {
+    border-bottom: none;
+}
+
 .requirement-item > span {
     color: #a97800;
     font-size: 20px;
@@ -416,7 +492,10 @@ span {
     font-size: 14px;
 }
 
-/* LEARNING PROCESS */
+/* =========================================
+   LEARNING PROCESS
+========================================= */
+
 .process {
     background: var(--navy);
     color: white;
@@ -500,7 +579,10 @@ span {
     font-size: 14px;
 }
 
-/* REGISTRATION */
+/* =========================================
+   REGISTRATION SECTION
+========================================= */
+
 .registration {
     background: var(--light);
 }
@@ -561,12 +643,14 @@ span {
     font: inherit;
     font-size: 14px;
     outline: none;
+    background: white;
 }
 
 .registration-form input:focus,
 .registration-form select:focus,
 .registration-form textarea:focus {
     border-color: #c39200;
+    box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.15);
 }
 
 .registration-form textarea {
@@ -587,7 +671,10 @@ span {
     font-weight: bold;
 }
 
-/* CONTACT */
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -617,7 +704,10 @@ span {
     color: var(--navy);
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
+
 .footer {
     background: var(--dark);
     text-align: center;
@@ -631,23 +721,55 @@ span {
     margin-top: 8px;
 }
 
-/* RESPONSIVE DESIGN */
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
 @media (max-width: 950px) {
+
     .nav-links {
         gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .course-grid,
+    .instructor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .progress-tabs {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .course-grid,
-    .instructor-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .hero-content {
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .about-grid,
+    .requirements-grid,
+    .registration-grid,
+    .contact-grid {
+        gap: 35px;
     }
 }
 
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 700px) {
+
+    .container {
+        width: 90%;
+    }
+
     .navbar {
         position: relative;
     }
@@ -665,11 +787,17 @@ span {
         background: var(--dark);
         padding: 22px;
         flex-direction: column;
+        align-items: flex-start;
         gap: 18px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
     }
 
     .nav-links.active {
         display: flex;
+    }
+
+    .nav-links a {
+        font-size: 15px;
     }
 
     .nav-button {
@@ -688,6 +816,10 @@ span {
         padding: 60px 0;
     }
 
+    .hero h1 {
+        font-size: 43px;
+    }
+
     .hero-image img {
         height: 320px;
     }
@@ -695,6 +827,15 @@ span {
     .course-grid,
     .instructor-grid {
         grid-template-columns: 1fr;
+    }
+
+    .instructor-grid {
+        max-width: 430px;
+        margin: auto;
+    }
+
+    .instructor-card img {
+        height: 330px;
     }
 
     .progress-tabs {
@@ -722,7 +863,16 @@ span {
     }
 }
 
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
 @media (max-width: 420px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
     .progress-tabs {
         grid-template-columns: 1fr;
     }
@@ -746,5 +896,13 @@ span {
 
     .registration-form {
         padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image img {
+        height: 260px;
     }
 }
